@@ -256,7 +256,7 @@
     }
     /* ─── UPDATE NOTICE (既存ユーザー向け) ─── */
     .notice {
-      background: rgba(255,245,253,0.5);
+      background: rgba(250,140,230,0.12);
       padding: 20px 20px 22px;
       margin-bottom: 36px;
     }
@@ -273,16 +273,16 @@
     }
     .notice-title,
     .notice-group-title {
-      font-size: 1.05rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #102043;
       line-height: 1.6;
       margin-bottom: 8px;
     }
     .notice-sub {
-      font-size: 1rem;
+      font-size: 0.82rem;
       color: #102043;
-      line-height: 1.85;
+      line-height: 1.7;
       margin-bottom: 18px;
     }
     .notice-group + .notice-group {
@@ -291,24 +291,35 @@
       border-top: 1px solid rgba(16,32,67,0.15);
     }
     .notice-item {
-      font-size: 1rem;
+      font-size: 0.82rem;
       color: #102043;
-      line-height: 1.85;
+      line-height: 1.7;
       margin-bottom: 12px;
     }
     .notice-reset {
       background: #fff;
       padding: 10px 14px;
       margin-top: 6px;
-      font-size: 1rem;
-      line-height: 1.85;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+    .notice-bar {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-right: 6px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
     }
     .notice-why {
-      font-size: 1rem;
+      font-size: 0.82rem;
       color: #102043;
       background: rgba(47,85,138,0.06);
       padding: 10px 14px;
-      line-height: 1.85;
+      line-height: 1.7;
     }
   </style>
 </head>
@@ -316,17 +327,16 @@
 
   <div class="notice">
     <span class="notice-badge">ver.1.6.0</span>
-    <p class="notice-title">既存ユーザーのみなさまへ<br>今回のアップデートで変わったこと</p>
-    <p class="notice-sub">「となりに座る」の条件と、編集チケットの仕組みが変わりました。</p>
+    <p class="notice-title">既存ユーザーのみなさまへ</p>
+    <p class="notice-sub">以下の3点、仕様変更しました。</p>
 
     <div class="notice-group">
-      <p class="notice-group-title">パートナーとマッチしやすくなりました</p>
-      <p class="notice-item"><strong>パートナー検索</strong><br>パートナーが見つからなかった場合は、セットした時間が近いユーザーのとなりに自動で座るようになりました。</p>
-      <p class="notice-item"><strong>☆1からとなりに座れるように</strong><br>これまでとなりに座るには☆3以上が必要でしたが、☆1から座れるようになりました。</p>
-      <p class="notice-item"><strong>月初のリセット</strong><br>毎月1日のランクのリセットが、次のように変わりました。
+      <p class="notice-item"><strong><span class="notice-bar"></span>パートナー検索</strong><br>パートナーが見つからなかった場合は、集中タイム中のユーザーの「となりに座る」ようになりました。</p>
+      <p class="notice-item"><strong><span class="notice-bar"></span>☆1からとなりに座れるように</strong><br>これまでとなりに座るには☆3以上が必要でしたが、☆1から座れるようになりました。</p>
+      <p class="notice-item"><strong><span class="notice-bar"></span>月初のリセット</strong><br>毎月1日のランクのリセットが、次のように変わりました。
         <span class="notice-reset" style="display:block;">
-          前月☆4以下だった方 → ☆0<br>
-          前月☆5だった方 → ☆1（月初からすぐにとなりに座れます）
+          前月☆4以下だったユーザー → ☆0<br>
+          前月☆5だったユーザー → ☆1（月初からすぐにとなりに座れます）
         </span>
       </p>
       <p class="notice-why">上記3つの変更は、パートナーとマッチするハードルを下げ、アプリ全体をより活発にするための施策です。</p>
@@ -334,12 +344,9 @@
 
     <div class="notice-group">
       <p class="notice-group-title">編集チケットを廃止しました</p>
-      <p class="notice-item" style="margin-bottom:0;">編集チケットはあまり活用されていなかったため、廃止しました。これまでチケットが必要だったポストとグラフの編集は、回数の制限なく行えます。なお、ポストの編集は投稿から24時間以内に限ります。</p>
+      <p class="notice-item" style="margin-bottom:0;">編集チケットはあまり活用されていなかったため、廃止しました。これまでチケットが必要だったポストとグラフの編集は、回数の制限なく行えます。（ポストの編集は投稿から24時間以内）</p>
     </div>
 
-    <div style="text-align:center; margin-top:20px;">
-      <a href="https://apps.apple.com/jp/app/%E3%83%A4%E3%83%A1%E3%83%83%E3%82%BF%E3%83%BC/id6755225951" style="display:inline-block; background:rgb(250,140,230); color:#fff; font-weight:700; font-size:0.8rem; text-decoration:none; padding:7px 20px; border-radius:99px;">アップデートを確認</a>
-    </div>
   </div>
 
   <div class="update-section">
@@ -431,7 +438,7 @@
   <div class="note no-before" style="margin-top:20px; padding-top:0;">
     <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:rgb(47,85,138); margin-right:8px; vertical-align:middle; position:relative; top:-2px;"></span><strong style="font-size:1.05rem; color:#102043;">グラフの編集(減少・削除のみ)</strong>
     <br><span style="display:block; margin-top:6px;"></span>
-    棒グラフのタグの長押しから集中タイムを減少・削除できます。増加させることはできません。
+    棒グラフのタグの長押しから集中タイムを減少・削除できます。増加させることはできません。（動画内のチケットは現在は廃止されています）
     <br>
     <div style="border:1px solid rgba(16,32,67,0.5); margin:15px auto; display:table; max-width:60%;">
       <video src="mov/chartEdit.mp4" autoplay loop muted playsinline style="width:100%; display:block; height:auto;"></video>
