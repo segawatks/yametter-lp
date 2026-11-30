@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to use Yametter</title>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RETC3EGLDG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RETC3EGLDG');
+  </script>
+  <style>
+    :root {
+      --primary: rgb(47,85,138);
+      --text: rgb(16,32,67);
+      --bg: rgb(253,255,249);
+      --accent: rgb(250,140,230);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+      line-height: 1.85;
+      padding: 48px 24px 100px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      margin-bottom: 32px;
+    }
+
+    .toc-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(16,32,67,0.45);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+      border-top: 1px solid rgba(16,32,67,0.08);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+
+    .toc a:first-of-type {
+      border-top: none;
+    }
+
+    .toc-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(16,32,67,0.3);
+      min-width: 20px;
+    }
+
+    /* ─── MAIN TITLE ─── */
+    .page-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .page-lead {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: 90%;
+      height: 1px;
+      background: rgba(16,32,67,0.12);
+      margin: 40px auto;
+    }
+
+    /* ─── SECTION ─── */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.4;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+
+    .sub-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.9;
+      margin-bottom: 27px;
+    }
+
+    /* ─── PHONE FRAME ─── */
+    .phone-frame {
+      width: 180px;
+      border: 2px solid rgba(47,85,138,0.2);
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .phone-inner {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .phone-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .phone-inner video {
+      width: 100%;
+      aspect-ratio: 200 / 432;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    /* ─── STEPS ─── */
+    .step-item {
+      padding: 32px 0;
+    }
+
+    .step-lead {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 19px;
+    }
+
+    /* ─── 3-IMAGE ROW ─── */
+    .triple-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .phone-frame-sm {
+      flex: 1 1 0;
+      min-width: 0;
+      aspect-ratio: 200 / 432;
+      border: 2px solid rgba(47,85,138,0.2);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .phone-frame-sm .phone-inner {
+      border-radius: 14px;
+      height: 100%;
+    }
+
+    .phone-frame-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ─── 2-IMAGE ROW ─── */
+    .double-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .double-row .phone-frame-sm {
+      flex: 0 0 160px;
+      width: 160px;
+      border: 2px solid rgba(47,85,138,0.2);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .double-row .phone-frame-sm .phone-inner {
+      border-radius: 20px;
+    }
+
+    .double-row .phone-frame-sm img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .double-caption {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .double-caption span {
+      flex: 0 0 160px;
+      width: 160px;
+      font-size: 0.72rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .img-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .img-caption {
+      font-size: 0.72rem;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 6px;
+      width: 100%;
+    }
+
+    /* ─── RANK ─── */
+    .rank-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(16,32,67,0.1);
+    }
+
+    .rank-item {
+      margin-bottom: 16px;
+    }
+
+    .rank-star {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .rank-desc {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .rank-note {
+      font-size: 1.05rem;
+      color: rgba(16,32,67,0.6);
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .rank-bullets {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+      padding-left: 1em;
+      margin: 4px 0;
+    }
+
+    .arrow-icon {
+      font-size: 1rem;
+      color: rgba(16,32,67,0.3);
+      flex-shrink: 0;
+    }
+
+    /* ─── なるほどボタン ─── */
+    .naruhodo-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+
+    .naruhodo-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1.5px solid rgba(47,85,138,0.2);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      color: rgba(16,32,67,0.6);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .naruhodo-btn.tapped {
+      background: rgba(47,85,138,0.08);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .naruhodo-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(16,32,67,0.35);
+      min-width: 16px;
+    }
+
+    .naruhodo-btn.tapped .naruhodo-count {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <p style="font-size:0.72rem; font-weight:700; color:rgba(16,32,67,0.45); letter-spacing:0.04em; margin-bottom:6px;">Contents</p>
+  <nav class="toc">
+    <a href="#solo"><span class="toc-num">01</span>Focus Solo</a>
+    <a href="#tag"><span class="toc-num">02</span>Tags</a>
+    <a href="#rank"><span class="toc-num">03</span>Rank</a>
+    <a href="#search"><span class="toc-num">04</span>Search</a>
+    <a href="#users"><span class="toc-num">05</span>Users in Focus Time</a>
+    <a href="#sumayame"><span class="toc-num">06</span>Focus Fish integration</a>
+    <a href="#widget"><span class="toc-num">07</span>Widgets</a>
+    <a href="#block"><span class="toc-num">08</span>Blocked apps are not being blocked</a>
+    <a href="#device"><span class="toc-num">09</span>Moving to a new iPhone</a>
+  </nav>
+
+  <!-- Focus Solo -->
+  <h2 class="section-title" id="solo">Focus Solo</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">As the name says, this mode starts with you focusing on your own. Start it from "Focus Solo" below "Partner Search".</p>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <img src="img/tonari8.jpg" alt="Focus Solo">
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <p class="step-lead">When you start Focus Solo, you appear in the list under Side menu → "Users" → "Users in Focus Time". Other users can then join you with "Sit Next To", or be matched with you through Partner Search.</p>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <img src="img/user2.jpg" alt="Users in Focus Time list">
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <p class="step-lead">When someone sits next to you, you'll get a notification saying "XXX sat next to you".</p>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <img src="img/tonari9.jpg" alt="Notification">
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <p class="step-lead">When you open the app, the icon, timer and tag of the user sitting next to you appear at the top of the screen. They can see yours too. <strong>Completing or stopping your session is also shown to them.</strong> You can't view their profile until the timer ends.</p>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <img src="img/tonari10.jpg" alt="Sitting next to someone">
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <p class="step-lead">If you really want to focus alone, turn off all the switches under "Sit Next To" in Settings. Then no one can sit next to you. If you turn off only "Allow users ☆1 and above", only mutual followers can sit next to you.</p>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <img src="img/tonari11.jpg" alt="Settings">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-solo" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Tags -->
+  <h2 class="section-title" id="tag">Tags</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead"><strong>Long-press</strong> to edit, delete or reorder. Tags are laid out like a cloud, so you don't need to worry about the order. Keep it loose.</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner" style="border-radius:0;">
+          <video src="mov/tagarea.mp4" autoplay muted loop playsinline webkit-playsinline style="width:100%; height:auto; aspect-ratio:auto; display:block;"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <h2 class="sub-title">🤔 Why tags?</h2>
+      <ol style="font-size:1.05rem; color:rgb(16,32,67); line-height:1.85; padding-left:1.4em; margin:0; margin-top:12px;">
+        <li style="margin-bottom:16px;"><span style="font-weight:500;">Let other users know what you're working on.</span><br><span style="color:rgba(16,32,67,0.7);">It makes it easier for people with similar goals to follow each other and sit next to each other.</span></li>
+        <li style="margin-bottom:16px;"><span style="font-weight:500;">Make your chart more meaningful.</span><br><span style="color:rgba(16,32,67,0.7);">Your chart will grow over hundreds of hours. If it shows what you were working on, it becomes more valuable to other users and to your future self.</span></li>
+        <li><span style="font-weight:500;">Help others find your posts in search.</span><br><span style="color:rgba(16,32,67,0.7);">Right now only user search is available, but you'll be able to search posts by tag or keyword.</span></li>
+      </ol>
+    </div>
+
+    <div class="step-item">
+      <h2 class="sub-title">Reorder with a long-press</h2>
+      <p class="step-lead">You can only move a tag to the front or the end. Just move tags you no longer use to the end now and then, and you're organized.</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner" style="border-radius:0;">
+          <video src="mov/tagsort.mp4" autoplay muted loop playsinline webkit-playsinline style="width:100%; height:auto; aspect-ratio:auto; display:block;"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <h2 class="sub-title">Long text is OK</h2>
+      <p class="step-lead">Up to 30 characters. Tags longer than 10 characters scroll.</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner" style="border-radius:0;">
+          <video src="mov/tagscroll.mp4" autoplay muted loop playsinline webkit-playsinline style="width:100%; height:auto; aspect-ratio:auto; display:block;"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <h2 class="sub-title">Change a tag with a long-press</h2>
+      <p class="step-lead">You can change it right before posting, or from your charts.</p>
+      <p style="font-size:0.88rem; color:rgb(16,32,67); text-align:center; margin-bottom:12px;">Right before posting</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner" style="border-radius:0;">
+          <video src="mov/changetag_post.mp4" autoplay muted loop playsinline webkit-playsinline style="width:100%; height:auto; aspect-ratio:auto; display:block;"></video>
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:rgb(16,32,67); text-align:center; margin-top:40px; margin-bottom:12px;">Long-press a tag on the bar chart (changes that single day only)</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner" style="border-radius:0;">
+          <img src="img/bartagchange.jpg" alt="Change tag on bar chart">
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:rgb(16,32,67); text-align:center; margin-top:40px; margin-bottom:12px;">Long-press a tag on the pie chart (changes the whole week or month at once)</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner" style="border-radius:0;">
+          <img src="img/pietagchange.jpg" alt="Change tag on pie chart">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-tag" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Rank -->
+  <h2 class="section-title" id="rank">Rank</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">The number of ☆ shown in the side menu and on your profile is your rank. Completing 2 hours of Focus Time gives ☆+1, stopping early gives ☆-1, up to ☆5. Ranks reset on the 1st of each month: if you were ☆4 or lower last month you start at ☆0, and if you were ☆5 you start at ☆1.</p>
+      <div class="double-row">
+        <div class="phone-frame-sm"><div class="phone-inner"><img src="img/rank1.jpg" alt="Rank 1"></div></div>
+        <div class="phone-frame-sm"><div class="phone-inner"><img src="img/rank2.jpg" alt="Rank 2"></div></div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <p class="rank-heading">What your rank unlocks</p>
+
+      <div class="rank-item">
+        <p class="rank-star">☆0: Sit Next To mutual followers only</p>
+        <p class="rank-desc">At ☆0 only mutual followers are shown, so sometimes no one appears at all.</p>
+        <div class="phone-frame" style="margin-top:12px; width:130px;">
+          <div class="phone-inner"><img src="img/rank4.jpg" alt="At ☆0"></div>
+        </div>
+      </div>
+
+      <div class="rank-item" style="margin-top:20px;">
+        <p class="rank-star">☆1: Sit Next To any user</p>
+        <p class="rank-desc">You can sit next to users who aren't mutual followers too.</p>
+      </div>
+
+      <div class="rank-item">
+        <p class="rank-star">☆5: Attach images to posts</p>
+        <p class="rank-desc">You can attach images to regular posts.</p>
+      </div>
+    </div>
+
+    <div class="step-item" style="padding-top:0;">
+      <p class="step-lead">At ☆0, start by aiming for ☆1 with "Partner Search" and "Focus Solo". If Partner Search can't find anyone, you'll automatically sit next to a user whose timer length is close to yours.</p>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-rank" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Search -->
+  <h2 class="section-title" id="search">Search</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">Tap the magnifying glass button on any screen to open search.</p>
+      <div class="phone-frame" style="width:280px; border-radius:0;">
+        <div class="phone-inner">
+          <img src="img/search1.png" style="width:100%; height:auto; aspect-ratio:auto; display:block;">
+        </div>
+      </div>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="rank-heading" style="margin-top:0;">If you don't want to be found</p>
+      <p class="step-lead">Go to Settings → Privacy.</p>
+      <div class="rank-item">
+        <p class="rank-star">Allow profile search</p>
+        <p class="rank-desc">When off, you won't appear in results for words in your bio. For example, even if your bio says "I live in Tokyo", you won't show up when someone searches "Tokyo". You'll still appear in searches by nickname or ID.</p>
+      </div>
+      <div class="rank-item">
+        <p class="rank-star">Allow post search</p>
+        <p class="rank-desc">When off, none of your posts will appear in post search.</p>
+      </div>
+      <div class="phone-frame" style="width:280px; border-radius:0; margin-top:20px;">
+        <div class="phone-inner">
+          <img src="img/search2.png" style="width:100%; height:auto; aspect-ratio:auto; display:block;">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-search" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Users in Focus Time -->
+  <h2 class="section-title" id="users">Users in Focus Time</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">Tap "Users" in the side menu to see a live list of users who are in Focus Time. Use "Sit Next To" to join a user and focus together.</p>
+      <div class="double-row">
+        <div class="phone-frame-sm"><div class="phone-inner"><img src="img/user1.jpg" alt="Users in the side menu"></div></div>
+        <div class="phone-frame-sm"><div class="phone-inner"><img src="img/user2.jpg" alt="Users in Focus Time list"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-users" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Focus Fish integration -->
+  <h2 class="section-title" id="sumayame">Focus Fish integration</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">If <a href="https://apps.apple.com/app/id1669133971" target="_blank" rel="noopener" style="color:var(--primary);">Focus Fish</a> is installed, your Focus Time in Yametter is also converted into items there. Your charts are shared between both apps.</p>
+      <p style="font-size:0.88rem; color:var(--text); margin-bottom:16px;">* Records from before you installed Yametter are not synced.</p>
+      <img src="img/LinkImg.png" alt="Focus Fish integration" style="width:100%; height:auto; display:block;">
+    </div>
+
+    <div class="step-item">
+      <p class="step-lead">While the apps are linked, you can't start one app's timer while the other's is running. You can turn the link off in Settings.</p>
+      <div class="phone-frame">
+        <div class="phone-inner">
+          <img src="img/sumaren.jpg" alt="Link settings">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-sumayame" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Widgets -->
+  <h2 class="section-title" id="widget">Widgets</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">Widgets are available too. We recommend the Lock Screen widget: you can check your remaining time and overtime without unlocking your iPhone.</p>
+      <div style="text-align:center; margin-bottom:20px;">
+        <a href="https://support.apple.com/118610" target="_blank" rel="noopener" style="font-size:0.82rem; color:var(--primary); border-bottom:1px solid rgba(47,85,138,0.3); text-decoration:none;">How to add widgets</a>
+      </div>
+      <div class="double-caption" style="margin-bottom:8px;">
+        <span>Home Screen widget</span>
+        <span>Lock Screen widget</span>
+      </div>
+      <div class="double-row">
+        <div class="phone-frame-sm"><div class="phone-inner"><img src="img/widjet1.jpg" alt="Widget 1"></div></div>
+        <div class="phone-frame-sm"><div class="phone-inner"><img src="img/widjet2.jpg" alt="Widget 2"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-widget" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Blocked apps are not being blocked -->
+  <h2 class="section-title" id="block">Blocked apps are not being blocked</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">In most cases, the steps below will fix it (most effective first).</p>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="rank-star">1. YouTube or Instagram is restricted even though you didn't block it</p>
+      <p class="rank-desc">A web domain is on your blocked list. In the blocked app selection, search for "you" or "insta" and uncheck any domains containing those words.</p>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="rank-star">2. Select your blocked apps again</p>
+      <p class="rank-desc">In Yametter, clear all of your blocked app selections, then select them again and save. This assigns new identifiers and fixes the problem in most cases.</p>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="rank-star">3. Restart your iPhone</p>
+      <p class="rank-desc">Turning it off and on again re-establishes the connection with iOS.</p>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="rank-star">4. Re-enable Screen Time restrictions</p>
+      <p class="rank-desc">Go to Settings → Apps → Yametter, turn Screen Time restrictions off, then turn them back on. If you're asked for permission right after turning it on, choose "Allow".</p>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="rank-star">5. Update iOS to the latest version</p>
+      <p class="rank-desc">This issue may be fixed by an iOS update.</p>
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p style="font-size:0.75rem; font-weight:700; color:rgba(16,32,67,0.45); letter-spacing:0.04em; margin-bottom:8px;">Details</p>
+      <p style="font-size:0.88rem; color:rgba(16,32,67,0.8); line-height:1.75;">Yametter blocks apps using Apple's Screen Time feature (Screen Time API). This means it depends on the state of iOS rather than on the app itself. After an iOS update, for example, the identifiers (tokens) that iOS passes to the app for the apps you chose can get out of sync, and those apps may stop being blocked. This is a known iOS issue that can't be fully fixed on Yametter's side alone. Several developers, including me, have reported it to Apple, but it has not been fixed yet.</p>
+    </div>
+
+  </div>
+
+  <div class="naruhodo-wrap">
+    <button class="naruhodo-btn" data-key="howto-en-block" onclick="naruhodo(this)">
+      Helpful <span class="naruhodo-count"></span>
+    </button>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Moving to a new iPhone -->
+  <h2 class="section-title" id="device">Moving to a new iPhone</h2>
+
+  <div class="steps">
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">① On your old iPhone, sign in with Apple. Your data is then saved to the server.</p>
+      <p class="step-lead">② On your new iPhone, install Yametter, and on the start screen choose "I've used Yametter before" and sign in with Apple.<br>All your data will be synced.</p>
+      <img src="img/ReSignIn.png" alt="I've used Yametter before" style="display:block; width:100%; max-width:400px; height:auto; margin:0 auto;">
+    </div>
+
+    <div class="step-item" style="padding-top:8px;">
+      <p class="step-lead">* Even if you've already finished the tutorial on your new iPhone, you can restore your account data by signing in with the same Apple ID from the side menu.</p>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <a href="#" style="font-size:0.82rem; color:rgba(16,32,67,0.8); text-decoration:underline;">Back to contents</a>
+  </div>
+
+  <p class="page-lead" style="margin-top:48px;">We'll keep adding explanations for frequently asked questions. You're welcome to ask in the survey's comment field or reply directly to the developer. Most items in the app also have a (?) button, so please check those too.</p>
+
+  <script>
+    // 動画再生
+    const v = document.getElementById('heroVideo');
+    if (v) { v.play().catch(() => {}); }
+
+    // なるほどボタン
+    const API = 'https://abacus.jasoncameron.dev';
+
+    async function naruhodo(btn) {
+      const key = btn.dataset.key;
+      const stored = localStorage.getItem(key);
+      const countEl = btn.querySelector('.naruhodo-count');
+
+      if (stored) return; // 既にタップ済み
+
+      btn.disabled = true;
+      try {
+        const res = await fetch(`${API}/hit/${key}/naruhodo`);
+        const data = await res.json();
+        countEl.textContent = data.value;
+        btn.classList.add('tapped');
+        localStorage.setItem(key, '1');
+        // GA イベント
+        gtag('event', 'sanko_tap', { event_category: 'engagement', event_label: key });
+      } catch(e) {
+        btn.disabled = false;
+      }
+    }
+
+    // 初期カウント取得
+    document.querySelectorAll('.naruhodo-btn').forEach(async btn => {
+      const key = btn.dataset.key;
+      const countEl = btn.querySelector('.naruhodo-count');
+      if (localStorage.getItem(key)) btn.classList.add('tapped');
+      try {
+        const res = await fetch(`${API}/get/${key}/naruhodo`);
+        const data = await res.json();
+        countEl.textContent = data.value ?? 0;
+      } catch(e) {
+        countEl.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
